@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation"; import { useEffect, useState } from "react";
-import { Card, ErrBox, myr, src, useApi } from "@/components/shell"; import { kpis } from "@/lib/adapter";
+import { Button } from "@/components/ui/button"; import { Card } from "@/components/ui/card"; import { Skeleton } from "@/components/ui/skeleton";
+import { ErrBox, cardCls, myr, src, useApi } from "@/components/shell"; import { kpis } from "@/lib/adapter";
 
 export default function Dashboard() {
   const { role, err, setErr } = useApi(); const router = useRouter();
@@ -15,12 +16,12 @@ export default function Dashboard() {
     ["Expiring Liability", myr(n(k.v_kpi_packages_expiring.at_risk_liability_myr)), `${k.v_kpi_packages_expiring.expiring_accounts_count} expiring · ${k.v_kpi_packages_expiring.low_balance_accounts_count} low balance`]];
   const r = k?.v_kpi_revenue_integrity;
   return (<div className="space-y-3"><div className="flex items-center gap-2"><h1 className="font-semibold">Owner Revenue Overview</h1>
-    {(["7d", "30d", "all"] as const).map((x) => <button key={x} onClick={() => setP(x)} className={`rounded-full border px-2 py-0.5 text-xs ${p === x ? "bg-slate-800 text-white" : "bg-white"}`}>{x}</button>)}</div><ErrBox e={err} />
-    {!k ? <p className="text-sm text-slate-500">Loading…</p> : <>
-      {k.v_kpi_conversion.total_leads === 0 && <p className="rounded bg-amber-50 p-2 text-xs">No data for this period yet — try 30d.</p>}
-      <div className="grid gap-3 md:grid-cols-3">{K.map(([t, v, s]: string[]) => <Card key={t}><p className="text-xs uppercase text-slate-500">{t}</p><p className="text-xl font-semibold">{v}</p><p className="text-xs text-slate-500">{s}</p></Card>)}
-        <Card><p className="text-xs uppercase text-slate-500">Revenue Integrity (kept separate)</p>
+    {(["7d", "30d", "all"] as const).map((x) => <Button key={x} size="sm" variant={p === x ? "default" : "outline"} onClick={() => setP(x)} className="h-7 rounded-full px-3">{x}</Button>)}</div><ErrBox e={err} />
+    {!k ? <div className="grid gap-3 md:grid-cols-3">{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-24 rounded-xl bg-slate-200/70" />)}</div> : <>
+      {k.v_kpi_conversion.total_leads === 0 && <p className="rounded-md bg-amber-50 p-2 text-xs">No data for this period yet — try 30d.</p>}
+      <div className="grid gap-3 md:grid-cols-3">{K.map(([t, v, s]: string[]) => <Card key={t} className={cardCls}><p className="text-xs uppercase text-slate-500">{t}</p><p className="text-xl font-semibold">{v}</p><p className="text-xs text-slate-500">{s}</p></Card>)}
+        <Card className={cardCls}><p className="text-xs uppercase text-slate-500">Revenue Integrity (kept separate)</p>
           <p className="text-sm">Cash Collected <b>{myr(n(r.total_cash_collected_myr))}</b></p><p className="text-sm">Deposit Applied <b>{myr(n(r.total_deposit_applied_myr))}</b></p><p className="text-sm">Redeemed Value <b>{myr(n(r.total_redeemed_value_myr))}</b></p></Card></div>
-      <Card><p className="mb-1 text-xs uppercase text-slate-500">Lead sources</p>{k.v_kpi_conversion.breakdown_by_source.length === 0 ? <p className="text-xs">–</p> :
+      <Card className={cardCls}><p className="mb-1 text-xs uppercase text-slate-500">Lead sources</p>{k.v_kpi_conversion.breakdown_by_source.length === 0 ? <p className="text-xs">–</p> :
         <table className="w-full text-sm"><thead><tr className="text-left text-xs text-slate-500"><th>Source</th><th>Leads</th><th>Won</th></tr></thead><tbody>{k.v_kpi_conversion.breakdown_by_source.map((s: any) => <tr key={s.source}><td>{src(s.source)}</td><td>{s.leads}</td><td>{s.won}</td></tr>)}</tbody></table>}</Card></>}</div>);
 }

@@ -195,7 +195,7 @@ flowchart LR
 | Screen ID | Nama Layar & Route | Elemen UI Wajib | State UI yang Wajib Berfungsi |
 |---|---|---|---|
 | **`UI-01`** | **Lead Inbox & Pipeline** (`/leads`) | Filter status (`New`, `Qualified`, `Needs Clearance`, `Won`, `Lost`), badge *System vs Human Response Time*, **Drawer/Panel Simulator WA Deterministik** (kirim webhook *Sarah* / *Aina* + klik 3 tombol kualifikasi + tampil *Price-Range Card* — bukti `FR-01-03` & `DEC-010`), panel chat + tombol `Human Takeover` (`rpc/human_reply_lead`), tombol `Clear Safety Flag` *(Manager/Owner)*, modal `Mark Lost` (wajib `loss_reason`), tombol `Convert to Booking`. | Empty, Loading, Active, `Needs_Human_Clearance` (banner merah), Converted. |
-| **`UI-02`** | **Booking & Capacity Calendar** (`/bookings`) | Timeline harian 4 resource (**Prep Bed 1**, **Dr. Ong LCP**, **PicoSure #1**, **Room A**) memperlihatkan 2 warna blok **30m Prep + 20m Core**, modal `New Booking` + tampilan error rapi `SLOT_CONFLICT` (`409`) & `SAFETY_CLEARANCE_REQUIRED` (`422`), badge `Pending Deposit (TTL)` + tombol `Verify Deposit` (`rpc/record_deposit`), badge `WA Reminder H-24/H-3`, tombol **1-Klik `Check-In`** (`rpc/check_in`), aksi `Reschedule`/`Cancel`/`No-Show`. | Available, Slot Conflict (`409`), Pending Deposit, Confirmed, Checked-In, No-Show. |
+| **`UI-02`** | **Booking & Capacity Calendar** (`/bookings`) | Timeline harian 4 resource (**Prep Bed 1**, **Dr. Ong LCP**, **PicoSure #1**, **Room A**) memperlihatkan 2 warna blok **30m Prep + 20m Core**, modal `New Booking` + tampilan error rapi `SLOT_CONFLICT` (`409`) & `SAFETY_CLEARANCE_REQUIRED` (`422`), badge `Pending Deposit (TTL)` + tombol `Verify Deposit` (`rpc/record_deposit`), badge `WA Reminder H-24/H-3`, tombol **1-Klik `Check-In`** (`rpc/check_in`), aksi `Reschedule`/`Cancel`/`No-Show`. | Available, Slot Conflict (`409`, termasuk saat `Reschedule` ke slot terisi), Pending Deposit, Confirmed, Checked-In, No-Show. |
 | **`UI-03`** | **Service Ops Queue & Checkout** (`/operations`) | Papan 4 kolom (`Waiting`, `Prep Numbing`, `In Progress`, `Ready for Checkout`), badge `Intake & PDPA Done`, tombol opsional `Walk-in Check-in`, **Modal Atomic Checkout (`rpc/complete_checkout`)** mendukung 2 mode utama: (1) *Ala-Carte + Deposit Offset `-RM100`* (*Sarah*), (2) *Split Redemption `-1` + Retail RM180* (*Chloe*) dengan pemisahan visual **`Cash Collected`**, **`Deposit Applied`**, **`Redeemed Value`**, dan preview **WA Balance Receipt CPA 1999 (`Q-07`)**, plus tombol `Adjust Package` *(Manager/Owner only)*. | Waiting, In Progress, Insufficient Balance (`409`), Role Blocked (`403`), Completed. |
 | **`UI-04`** | **Customer Profile & Lifecycle** (`/lifecycle`) | Tab `Customer 360` (profil, riwayat kunjungan, saldo paket & expiry, toggle `PDPA Marketing Opt-In` + log `consent_records`), Tab `Action Queue` (daftar **Expiring / Low-Balance Packages**, **Rebooking Due H+30/H+45**, & **Private Manager Alerts 1–3★**), aksi `Simulate Review (5★ / 2★)`, `Snooze Reminder`, & `Resolve Alert` *(Manager/Owner)*. | Active Repeat, Low Balance / Expiring Alert, Private Recovery Alert (1–3★), Opted-Out. |
 | **`UI-05`** | **Owner Revenue Overview** (`/dashboard`) | Filter periode (`7d` / `30d` / `all`), 6 Kartu KPI bersih (`Q-12`): (1) **Response Time (System vs Human)**, (2) **Lead Conversion Rate**, (3) **No-Show Rate**, (4) **Revenue Integrity (`Cash Collected` vs `Deposit Applied` vs `Redeemed Service Value`)**, (5) **Tier-1 Rebooking Rate**, (6) **Expiring Package Liability (Count & RM)** + tabel breakdown sumber lead. | Loading, Populated Demo Data, Empty Period (0 `NaN`). |
@@ -736,6 +736,46 @@ flowchart LR
       "appointment_id": "77777777-7777-4777-8777-777777777799",
       "status": "cancelled",
       "resource_locks_released": 4
+    },
+    "request_reschedule": {
+      "p_appointment_id": "77777777-7777-4777-8777-777777777701",
+      "p_action": "reschedule",
+      "p_new_prep_start_at": "2026-12-18T10:30:00+08:00",
+      "p_reason": "Client asked for a later slot"
+    },
+    "response_reschedule": {
+      "appointment_id": "77777777-7777-4777-8777-777777777701",
+      "status": "confirmed",
+      "prep_start_at": "2026-12-18T10:30:00+08:00",
+      "previous_prep_start_at": "2026-12-18T10:00:00+08:00",
+      "resource_locks_released": 4,
+      "resource_locks": [
+        {
+          "resource_id": "44444444-4444-4444-8444-444444444401",
+          "during": "[2026-12-18T10:30:00+08:00,2026-12-18T11:00:00+08:00)"
+        },
+        {
+          "resource_id": "44444444-4444-4444-8444-444444444402",
+          "during": "[2026-12-18T11:00:00+08:00,2026-12-18T11:20:00+08:00)"
+        },
+        {
+          "resource_id": "44444444-4444-4444-8444-444444444403",
+          "during": "[2026-12-18T11:00:00+08:00,2026-12-18T11:20:00+08:00)"
+        },
+        {
+          "resource_id": "44444444-4444-4444-8444-444444444404",
+          "during": "[2026-12-18T11:00:00+08:00,2026-12-18T11:20:00+08:00)"
+        }
+      ],
+      "outbox_event": {
+        "event": "appointment.confirmed"
+      }
+    },
+    "error_slot_conflict": {
+      "code": "PT409",
+      "message": "SLOT_CONFLICT",
+      "details": "resource=PicoSure Pro #1 (44444444-4444-4444-8444-444444444403) overlaps [11:00,11:20)",
+      "hint": "Original booking is unchanged — select another available time slot"
     }
   },
   "rpc_check_in": {
@@ -759,6 +799,8 @@ flowchart LR
   }
 }
 ```
+
+> **Skenario `reschedule` (ditambahkan 2026-12-12, `DEC-013`):** `FIX-02C` kini juga memuat `request_reschedule` / `response_reschedule` / `error_slot_conflict` untuk `p_action = 'reschedule'` pada RPC #8 (tanpa RPC/fixture baru — total tetap 16 RPC & 13 fixture). Contoh: appointment `…701` (*Sarah*) dipindah dari `10:00` ke `10:30`; 4 baris lock lama dilepas & 4 baris baru dikunci dalam satu transaksi, status tetap `confirmed`, emit ulang `appointment.confirmed` (`FR-02-07`). Jika slot tujuan sudah terisi → `PT409 SLOT_CONFLICT` dan booking lama **tidak berubah**. Pada Demo hanya booking `confirmed` yang bisa di-*reschedule*; `cancellation_cutoff_hours` & `max_reschedule_count` (`BR-02-06`) tidak ditegakkan (`DEFERRED`).
 
 #### `FIX-03A` — `UI-03` `GET /rest/v1/service_visits` (*Sarah Lim* & *Chloe Tan*)
 

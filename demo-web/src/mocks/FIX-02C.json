@@ -10,6 +10,46 @@
    "appointment_id": "77777777-7777-4777-8777-777777777799",
    "status": "cancelled",
    "resource_locks_released": 4
+  },
+  "request_reschedule": {
+   "p_appointment_id": "77777777-7777-4777-8777-777777777701",
+   "p_action": "reschedule",
+   "p_new_prep_start_at": "2026-12-18T10:30:00+08:00",
+   "p_reason": "Client asked for a later slot"
+  },
+  "response_reschedule": {
+   "appointment_id": "77777777-7777-4777-8777-777777777701",
+   "status": "confirmed",
+   "prep_start_at": "2026-12-18T10:30:00+08:00",
+   "previous_prep_start_at": "2026-12-18T10:00:00+08:00",
+   "resource_locks_released": 4,
+   "resource_locks": [
+    {
+     "resource_id": "44444444-4444-4444-8444-444444444401",
+     "during": "[2026-12-18T10:30:00+08:00,2026-12-18T11:00:00+08:00)"
+    },
+    {
+     "resource_id": "44444444-4444-4444-8444-444444444402",
+     "during": "[2026-12-18T11:00:00+08:00,2026-12-18T11:20:00+08:00)"
+    },
+    {
+     "resource_id": "44444444-4444-4444-8444-444444444403",
+     "during": "[2026-12-18T11:00:00+08:00,2026-12-18T11:20:00+08:00)"
+    },
+    {
+     "resource_id": "44444444-4444-4444-8444-444444444404",
+     "during": "[2026-12-18T11:00:00+08:00,2026-12-18T11:20:00+08:00)"
+    }
+   ],
+   "outbox_event": {
+    "event": "appointment.confirmed"
+   }
+  },
+  "error_slot_conflict": {
+   "code": "PT409",
+   "message": "SLOT_CONFLICT",
+   "details": "resource=PicoSure Pro #1 (44444444-4444-4444-8444-444444444403) overlaps [11:00,11:20)",
+   "hint": "Original booking is unchanged — select another available time slot"
   }
  },
  "rpc_check_in": {

@@ -59,6 +59,16 @@ async function mock(role: Role, name: string, a: any): Promise<any> {
     case "record_deposit": { const x = db.appts.find((y) => y.appointment_id === a.p_appointment_id);
       Object.assign(x, { status: "confirmed", deposit_status: "paid", reminders: f02b.rpc_record_deposit.response.reminders_scheduled }); return x; }
     case "update_appointment_status": { const x = db.appts.find((y) => y.appointment_id === a.p_appointment_id);
+      if (a.p_action === "reschedule") { // FR-02-09 (SIMPLIFIED): tukar 4 baris lock atomik; bentrok → PT409 dan booking lama TIDAK berubah
+        const slot = (f02a as any).response.slots.find((s: any) => s.prep_start_at === a.p_new_prep_start_at);
+        const taken = !slot || db.appts.some((y) => y.appointment_id !== x.appointment_id && y.prep_start_at === a.p_new_prep_start_at && y.status !== "cancelled");
+        if (taken) { const err = clone(f02c.rpc_update_appointment_status.error_slot_conflict) as any;
+          if (slot) err.details = err.details.replace(/overlaps \[.*\)$/, `overlaps [${slot.core_start_at.slice(11, 16)},${slot.core_end_at.slice(11, 16)})`); throw E(err); }
+        const r = clone(f02c.rpc_update_appointment_status.response_reschedule) as any;
+        Object.assign(r, { appointment_id: x.appointment_id, status: x.status, previous_prep_start_at: x.prep_start_at, prep_start_at: slot.prep_start_at });
+        r.resource_locks = slot.allocated_resources.map((rs: any) => ({ resource_id: rs.resource_id,
+          during: rs.phase === "prep_numbing" ? `[${slot.prep_start_at},${slot.prep_end_at})` : `[${slot.core_start_at},${slot.core_end_at})` }));
+        x.prep_start_at = slot.prep_start_at; return r; }
       x.status = a.p_action === "cancel" ? "cancelled" : a.p_action === "no_show" ? "no_show" : x.status; return f02c.rpc_update_appointment_status.response_cancel; }
     case "check_in": { const x = db.appts.find((y) => y.appointment_id === a.p_appointment_id); x.status = "checked_in";
       if (!db.visits.some((v) => v.appointment_id === x.appointment_id)) { // idempotent: one visit per appointment
@@ -107,9 +117,11 @@ async function mock(role: Role, name: string, a: any): Promise<any> {
 }
 async function mockView(name: string): Promise<any> {
   await wait();
-  if (name === "leads") return db.leads; if (name === "service_visits") return db.visits; if (name === "appointments") return db.appts;
-  if (name === "v_lifecycle_expiring_packages") return db.expiring; if (name === "v_lifecycle_rebooking_due") return db.tasks;
-  if (name === "alerts") return db.alerts; if (name === "reviews") return db.reviews; if (name === "consent") return db.consent;
+  // PENTING: selalu kembalikan SALINAN. Kalau yang dikembalikan array db yang sama, React menganggap
+  // state tidak berubah (referensi sama) dan tidak re-render, sehingga lead baru "hilang" sampai ada re-render lain.
+  const t: Record<string, any[]> = { leads: db.leads, service_visits: db.visits, appointments: db.appts, v_lifecycle_expiring_packages: db.expiring,
+    v_lifecycle_rebooking_due: db.tasks, alerts: db.alerts, reviews: db.reviews, consent: db.consent };
+  if (name in t) return clone(t[name]);
   throw new Error(`mock: unknown view ${name}`);
 }
 
