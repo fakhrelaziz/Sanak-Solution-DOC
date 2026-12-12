@@ -1,0 +1,71 @@
+{
+ "rpc_create_appointment": {
+  "request": {
+   "p_contact_id": "55555555-5555-4555-8555-555555555501",
+   "p_lead_id": "66666666-6666-4666-8666-666666666601",
+   "p_service_id": "33333333-3333-4333-8333-333333333301",
+   "p_prep_start_at": "2026-12-18T10:00:00+08:00",
+   "p_require_deposit": true,
+   "p_attribution_source": "meta_ads_ig"
+  },
+  "response_pending_deposit": {
+   "appointment_id": "77777777-7777-4777-8777-777777777701",
+   "contact_id": "55555555-5555-4555-8555-555555555501",
+   "status": "pending_deposit",
+   "deposit_status": "pending",
+   "deposit_amount_myr": 100.0,
+   "deposit_expires_at": "2026-12-18T06:30:00Z",
+   "resource_locks": [
+    {
+     "resource_id": "44444444-4444-4444-8444-444444444401",
+     "during": "[2026-12-18T10:00:00+08:00,2026-12-18T10:30:00+08:00)"
+    },
+    {
+     "resource_id": "44444444-4444-4444-8444-444444444402",
+     "during": "[2026-12-18T10:30:00+08:00,2026-12-18T10:50:00+08:00)"
+    },
+    {
+     "resource_id": "44444444-4444-4444-8444-444444444403",
+     "during": "[2026-12-18T10:30:00+08:00,2026-12-18T10:50:00+08:00)"
+    },
+    {
+     "resource_id": "44444444-4444-4444-8444-444444444404",
+     "during": "[2026-12-18T10:30:00+08:00,2026-12-18T10:50:00+08:00)"
+    }
+   ]
+  },
+  "error_slot_conflict": {
+   "code": "PT409",
+   "message": "SLOT_CONFLICT",
+   "details": "resource=PicoSure Pro #1 (44444444-4444-4444-8444-444444444403) overlaps [10:30,10:50)",
+   "hint": "Select another available time slot"
+  },
+  "error_safety_clearance": {
+   "code": "PT422",
+   "message": "SAFETY_CLEARANCE_REQUIRED",
+   "details": "contact_id=55555555-5555-4555-8555-555555555502 has needs_human_clearance=true",
+   "hint": "Clinic Manager or LCP Doctor must clear clinical eligibility before booking"
+  }
+ },
+ "rpc_record_deposit": {
+  "request": {
+   "p_appointment_id": "77777777-7777-4777-8777-777777777701",
+   "p_amount_myr": 100.0,
+   "p_payment_method": "duitnow_qr"
+  },
+  "response": {
+   "appointment_id": "77777777-7777-4777-8777-777777777701",
+   "status": "confirmed",
+   "deposit_status": "paid",
+   "deposit_amount_myr": 100.0,
+   "client_confirmed_via_wa": true,
+   "reminders_scheduled": [
+    "H-24 (delivered)",
+    "H-3 (delivered)"
+   ],
+   "outbox_event": {
+    "event": "appointment.confirmed"
+   }
+  }
+ }
+}

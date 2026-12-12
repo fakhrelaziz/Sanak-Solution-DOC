@@ -1,0 +1,80 @@
+{
+ "sarah_inbound_meta_webhook": {
+  "object": "whatsapp_business_account",
+  "entry": [
+   {
+    "id": "WABA_DEMO_LUMIERE_MY",
+    "changes": [
+     {
+      "field": "messages",
+      "value": {
+       "messaging_product": "whatsapp",
+       "metadata": {
+        "display_phone_number": "60322801234",
+        "phone_number_id": "PHONE_ID_DEMO_01"
+       },
+       "contacts": [
+        {
+         "profile": {
+          "name": "Sarah Lim"
+         },
+         "wa_id": "60123456789"
+        }
+       ],
+       "messages": [
+        {
+         "from": "60123456789",
+         "id": "wamid.DEMO_SARAH_20261218_001",
+         "timestamp": "1797588840",
+         "type": "text",
+         "text": {
+          "body": "Hi, saw your IG post on Pico Laser for pigmentation. How much is it and do you have Friday morning slot?"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "aina_safety_meta_webhook": {
+  "object": "whatsapp_business_account",
+  "entry": [
+   {
+    "id": "WABA_DEMO_LUMIERE_MY",
+    "changes": [
+     {
+      "field": "messages",
+      "value": {
+       "messaging_product": "whatsapp",
+       "metadata": {
+        "display_phone_number": "60322801234",
+        "phone_number_id": "PHONE_ID_DEMO_01"
+       },
+       "contacts": [
+        {
+         "profile": {
+          "name": "Aina Rahman"
+         },
+         "wa_id": "60197654321"
+        }
+       ],
+       "messages": [
+        {
+         "from": "60197654321",
+         "id": "wamid.DEMO_AINA_20261218_002",
+         "timestamp": "1797589200",
+         "type": "text",
+         "text": {
+          "body": "Hi, I am 5 months pregnant and having dark spots, is Pico Laser safe for me?"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

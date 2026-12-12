@@ -1,0 +1,54 @@
+{
+ "rpc_record_review_5_star_chloe": {
+  "request": {
+   "p_visit_id": "88888888-8888-4888-8888-888888888802",
+   "p_rating": 5,
+   "p_comment": "Smooth check-in, zero waiting after numbing, and transparent WhatsApp balance receipt!"
+  },
+  "response": {
+   "review_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb01",
+   "routing_action": "google_link_sent",
+   "wa_reply_simulated": "Thank you so much, Chloe! We are glad you had a great session. If you have a moment, we would love to hear your experience on Google: https://g.page/r/lumiere-kl-demo/review"
+  }
+ },
+ "rpc_record_review_2_star_meiling": {
+  "request": {
+   "p_visit_id": "88888888-8888-4888-8888-888888888809",
+   "p_rating": 2,
+   "p_comment": "Waited 25 minutes before numbing cream started today."
+  },
+  "response": {
+   "review_id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb02",
+   "routing_action": "private_manager_alert",
+   "manager_task_id": "f3333333-3333-4333-8333-333333333301",
+   "assigned_manager": "Evelyn Chong",
+   "wa_reply_simulated": "Hi Mei Ling, thank you for letting us know honestly. We are truly sorry for the wait today. Our Clinic Manager Evelyn will reach out to you personally shortly to make this right."
+  }
+ },
+ "rpc_set_marketing_opt_in": {
+  "request": {
+   "p_contact_id": "55555555-5555-4555-8555-555555555504",
+   "p_granted": false,
+   "p_source": "wa_stop_command"
+  },
+  "response": {
+   "consent_record_id": "cccccccc-cccc-4ccc-8ccc-cccccccccc01",
+   "contact_id": "55555555-5555-4555-8555-555555555504",
+   "marketing_opt_in": false,
+   "marketing_tasks_cancelled": 1
+  }
+ },
+ "rpc_manage_lifecycle_task": {
+  "request_resolve_recovery": {
+   "p_task_id": "f3333333-3333-4333-8333-333333333301",
+   "p_action": "resolve_service_recovery",
+   "p_note": "Called Mei Ling, apologized personally, offered complimentary soothing mask on final session.",
+   "p_snooze_until": null
+  },
+  "response": {
+   "task_id": "f3333333-3333-4333-8333-333333333301",
+   "status": "resolved",
+   "resolved_by": "Evelyn Chong"
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "rpc_capture_lead": {
+  "request": {
+   "p_provider_message_id": "wamid.DEMO_SARAH_20261218_001",
+   "p_whatsapp_e164": "+60123456789",
+   "p_full_name": "Sarah Lim",
+   "p_source": "meta_ads_ig",
+   "p_message_text": "Hi, saw your IG post on Pico Laser for pigmentation.",
+   "p_qualification_step": 3,
+   "p_service_interest": "Pico Laser Pigmentation"
+  },
+  "response": {
+   "deduplicated": false,
+   "contact_id": "55555555-5555-4555-8555-555555555501",
+   "lead_id": "66666666-6666-4666-8666-666666666601",
+   "status": "qualified",
+   "assigned_to_id": "22222222-2222-4222-8222-222222222201",
+   "routing_rule_applied": "Q-02_rule_1_standard",
+   "bot_paused": false,
+   "system_first_response_sec": 7
+  }
+ },
+ "rpc_update_lead_status_won": {
+  "request": {
+   "p_lead_id": "66666666-6666-4666-8666-666666666601",
+   "p_new_status": "won",
+   "p_loss_reason": null,
+   "p_clear_safety_flag": false
+  },
+  "response": {
+   "lead_id": "66666666-6666-4666-8666-666666666601",
+   "status": "won",
+   "followup_tasks_cancelled": 2,
+   "outbox_event": {
+    "event": "lead.converted",
+    "idempotency_key": "ld_conv_66666666-6666-4666-8666-666666666601",
+    "payload": {
+     "contact_id": "55555555-5555-4555-8555-555555555501",
+     "full_name": "Sarah Lim",
+     "whatsapp_e164": "+60123456789",
+     "service_id": "33333333-3333-4333-8333-333333333301"
+    }
+   }
+  }
+ },
+ "rpc_update_lead_status_clear_safety": {
+  "request": {
+   "p_lead_id": "66666666-6666-4666-8666-666666666602",
+   "p_new_status": "qualified",
+   "p_loss_reason": null,
+   "p_clear_safety_flag": true
+  },
+  "response_manager_ok": {
+   "lead_id": "66666666-6666-4666-8666-666666666602",
+   "status": "qualified",
+   "contact_needs_human_clearance": false,
+   "cleared_by": "Evelyn Chong"
+  },
+  "error_staff_blocked": {
+   "code": "PT403",
+   "message": "ROLE_NOT_ALLOWED",
+   "details": "role=staff cannot clear needs_human_clearance flag",
+   "hint": "Switch to Clinic Manager or Owner account"
+  }
+ },
+ "rpc_human_reply_lead": {
+  "request": {
+   "p_lead_id": "66666666-6666-4666-8666-666666666602",
+   "p_message_text": "Hi Aina, Evelyn here (Clinic Manager). Because you are 5 months pregnant, Dr. Ong advises deferring laser treatments until post-delivery. We can book a gentle pregnancy-safe facial review instead.",
+   "p_pause_bot": true
+  },
+  "response": {
+   "lead_id": "66666666-6666-4666-8666-666666666602",
+   "bot_paused": true,
+   "human_first_response_sec": 210,
+   "followup_tasks_cancelled": 1,
+   "message_status": "delivered"
+  }
+ },
+ "rpc_complete_followup": {
+  "request": {
+   "p_task_id": "f1111111-1111-4111-8111-111111111101",
+   "p_outcome": "Client confirmed Friday 10:00 AM slot"
+  },
+  "response": {
+   "task_id": "f1111111-1111-4111-8111-111111111101",
+   "status": "completed",
+   "completed_at": "2026-12-18T02:29:00Z"
+  }
+ }
+}

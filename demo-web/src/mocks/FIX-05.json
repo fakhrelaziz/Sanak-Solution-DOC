@@ -1,0 +1,64 @@
+{
+ "v_kpi_response_time": {
+  "period_key": "30d",
+  "median_system_first_response_sec": 8,
+  "median_human_first_response_sec": 245,
+  "total_leads_measured": 124,
+  "sla_under_60s_pct": 98.4
+ },
+ "v_kpi_conversion": {
+  "period_key": "30d",
+  "total_leads": 124,
+  "qualified_leads": 86,
+  "won_leads": 42,
+  "lost_leads": 29,
+  "open_leads": 15,
+  "conversion_rate_pct": 48.8,
+  "breakdown_by_source": [
+   {
+    "source": "meta_ads_ig",
+    "leads": 68,
+    "won": 24
+   },
+   {
+    "source": "whatsapp",
+    "leads": 41,
+    "won": 14
+   },
+   {
+    "source": "referral",
+    "leads": 15,
+    "won": 4
+   }
+  ]
+ },
+ "v_kpi_noshow": {
+  "period_key": "30d",
+  "confirmed_appointments": 96,
+  "checked_in_count": 90,
+  "no_show_count": 6,
+  "noshow_rate_pct": 6.25
+ },
+ "v_kpi_revenue_integrity": {
+  "period_key": "30d",
+  "currency": "MYR",
+  "total_cash_collected_myr": 38950.0,
+  "total_deposit_applied_myr": 4300.0,
+  "total_redeemed_value_myr": 27600.0,
+  "completed_visits_count": 91,
+  "accounting_note": "Cash Collected, Deposit Applied, and Redeemed Service Value are tracked strictly separately (DEC-001)"
+ },
+ "v_kpi_rebooking": {
+  "period_key": "30d",
+  "completed_visits_eligible": 78,
+  "tier1_attributed_rebookings": 34,
+  "rebooking_rate_pct": 43.6
+ },
+ "v_kpi_packages_expiring": {
+  "period_key": "current",
+  "as_of_date": "2026-12-18",
+  "expiring_accounts_count": 7,
+  "low_balance_accounts_count": 11,
+  "at_risk_liability_myr": 9600.0
+ }
+}

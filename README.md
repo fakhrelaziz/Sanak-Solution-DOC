@@ -16,6 +16,8 @@
 | [`04-Clients/`](./04-Clients/) | Folder kerja per klien (`Client-001-[Nama]/`) berisi Discovery, SOW/CR, Delivery Tracker, & ROI Review. | D3 |
 | [`05-Backlog-and-Metrics/`](./05-Backlog-and-Metrics/) | `Unified-Feedback-Backlog`, *Effort & Unit Economics Log*, dan *Monthly 12-KPI Scorecard*. | D3 |
 
+> **Kode demo (di luar 6 folder SSoT, karena bukan dokumen):** [`demo-web/`](./demo-web/) — GUI Demo `UI-01`–`UI-05` (Next.js, mock-first). Cara menjalankan ada di `demo-web/README.md`.
+
 ---
 
 ## Akses Cepat Dokumen Paling Sering Dibuka

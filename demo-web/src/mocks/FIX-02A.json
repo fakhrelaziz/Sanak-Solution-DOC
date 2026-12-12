@@ -1,0 +1,74 @@
+{
+ "request": {
+  "p_service_id": "33333333-3333-4333-8333-333333333301",
+  "p_date": "2026-12-18"
+ },
+ "response": {
+  "service_id": "33333333-3333-4333-8333-333333333301",
+  "service_name": "Pico Laser Pigmentation",
+  "prep_buffer_minutes": 30,
+  "core_duration_minutes": 20,
+  "slots": [
+   {
+    "slot_id": "slot_20261218_1000",
+    "prep_start_at": "2026-12-18T10:00:00+08:00",
+    "prep_end_at": "2026-12-18T10:30:00+08:00",
+    "core_start_at": "2026-12-18T10:30:00+08:00",
+    "core_end_at": "2026-12-18T10:50:00+08:00",
+    "available": true,
+    "allocated_resources": [
+     {
+      "resource_id": "44444444-4444-4444-8444-444444444401",
+      "name": "Prep Bed 1 — Nurse Mei",
+      "phase": "prep_numbing"
+     },
+     {
+      "resource_id": "44444444-4444-4444-8444-444444444402",
+      "name": "Dr. Ong Wei Lun (LCP)",
+      "phase": "core_treatment"
+     },
+     {
+      "resource_id": "44444444-4444-4444-8444-444444444403",
+      "name": "PicoSure Pro #1",
+      "phase": "core_treatment"
+     },
+     {
+      "resource_id": "44444444-4444-4444-8444-444444444404",
+      "name": "Laser Room A",
+      "phase": "core_treatment"
+     }
+    ]
+   },
+   {
+    "slot_id": "slot_20261218_1030",
+    "prep_start_at": "2026-12-18T10:30:00+08:00",
+    "prep_end_at": "2026-12-18T11:00:00+08:00",
+    "core_start_at": "2026-12-18T11:00:00+08:00",
+    "core_end_at": "2026-12-18T11:20:00+08:00",
+    "available": true,
+    "allocated_resources": [
+     {
+      "resource_id": "44444444-4444-4444-8444-444444444401",
+      "name": "Prep Bed 1 — Nurse Mei",
+      "phase": "prep_numbing"
+     },
+     {
+      "resource_id": "44444444-4444-4444-8444-444444444402",
+      "name": "Dr. Ong Wei Lun (LCP)",
+      "phase": "core_treatment"
+     },
+     {
+      "resource_id": "44444444-4444-4444-8444-444444444403",
+      "name": "PicoSure Pro #1",
+      "phase": "core_treatment"
+     },
+     {
+      "resource_id": "44444444-4444-4444-8444-444444444404",
+      "name": "Laser Room A",
+      "phase": "core_treatment"
+     }
+    ]
+   }
+  ]
+ }
+}

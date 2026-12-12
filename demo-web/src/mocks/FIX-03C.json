@@ -1,0 +1,82 @@
+{
+ "rpc_complete_checkout_chloe_split_redemption": {
+  "request": {
+   "p_visit_id": "88888888-8888-4888-8888-888888888802",
+   "p_idempotency_key": "chkout_vis_88888888-8888-4888-8888-888888888802",
+   "p_settlement_mode": "package_redemption_split",
+   "p_package_account_id": "99999999-9999-4999-8999-999999999901",
+   "p_units_to_redeem": 1,
+   "p_retail_items_json": [
+    {
+     "service_id": "33333333-3333-4333-8333-333333333302",
+     "item_name": "Post-Laser Recovery Cream",
+     "qty": 1,
+     "unit_price_myr": 180.0
+    }
+   ],
+   "p_cash_payment_method": "duitnow_qr"
+  },
+  "response": {
+   "visit_id": "88888888-8888-4888-8888-888888888802",
+   "visit_status": "completed",
+   "receipt_number": "OPR-2026-0142",
+   "receipt_disclaimer": "Operational Service & Balance Summary — Not an LHDN MyInvois Tax Invoice",
+   "financial_summary": {
+    "cash_collected_myr": 180.0,
+    "deposit_applied_myr": 0.0,
+    "redeemed_value_myr": 600.0
+   },
+   "redemption_ledger_entry": {
+    "redemption_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01",
+    "package_account_id": "99999999-9999-4999-8999-999999999901",
+    "units_changed": -1,
+    "balance_before": 5,
+    "balance_after": 4,
+    "expiry_date": "2027-06-18"
+   },
+   "wa_balance_receipt_simulated": {
+    "status": "delivered",
+    "template_category": "utility",
+    "body": "Hi Chloe Tan, terima kasih atas kunjungan Anda di Lumière Aesthetic Clinic. Layanan: Laser Session. Unit dipotong: -1 sesi. Sisa saldo paket Anda: 4/5 sesi (berlaku s.d. 18 Jun 2027). Ref: OPR-2026-0142."
+   },
+   "outbox_events": [
+    "receipt.wa_send",
+    "visit.completed"
+   ]
+  }
+ },
+ "rpc_redeem_package_standalone_s01": {
+  "request": {
+   "p_package_account_id": "99999999-9999-4999-8999-999999999901",
+   "p_idempotency_key": "rdm_s01_test_001",
+   "p_visit_id": "88888888-8888-4888-8888-888888888802",
+   "p_units": 1
+  },
+  "error_insufficient_balance": {
+   "code": "PT409",
+   "message": "INSUFFICIENT_BALANCE",
+   "details": "package_account_id=99999999-9999-4999-8999-999999999999 has remaining_units=0",
+   "hint": "Collect regular payment or renew package before completing visit"
+  }
+ },
+ "rpc_adjust_package": {
+  "request_manager": {
+   "p_package_account_id": "99999999-9999-4999-8999-999999999901",
+   "p_units_delta": 1,
+   "p_reason": "Duplicate click reversal approved by Clinic Manager"
+  },
+  "response_manager_ok": {
+   "redemption_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa02",
+   "event_type": "void_reversal",
+   "units_changed": 1,
+   "balance_after": 5,
+   "audit_logged": true
+  },
+  "error_staff_blocked": {
+   "code": "PT403",
+   "message": "ROLE_NOT_ALLOWED",
+   "details": "role=staff cannot execute rpc/adjust_package",
+   "hint": "Switch to Clinic Manager or Owner account to post a compensating ledger entry"
+  }
+ }
+}

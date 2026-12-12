@@ -1,0 +1,56 @@
+[
+ {
+  "id": "66666666-6666-4666-8666-666666666601",
+  "tenant_id": "11111111-1111-4111-8111-111111111111",
+  "contact_id": "55555555-5555-4555-8555-555555555501",
+  "status": "qualified",
+  "source": "meta_ads_ig",
+  "service_interest": "Pico Laser Pigmentation",
+  "qualification_tier": "hot",
+  "assignee_id": "22222222-2222-4222-8222-222222222201",
+  "assignee_name": "Nadia Kamal",
+  "bot_paused": false,
+  "loss_reason": null,
+  "first_inbound_at": "2026-12-18T02:14:00Z",
+  "first_reply_at": "2026-12-18T02:14:07Z",
+  "system_first_response_sec": 7,
+  "human_first_response_sec": null,
+  "next_followup_at": "2026-12-19T02:15:00Z",
+  "contact": {
+   "id": "55555555-5555-4555-8555-555555555501",
+   "full_name": "Sarah Lim",
+   "whatsapp_e164": "+60123456789",
+   "preferred_language": "EN",
+   "lifecycle_stage": "qualified",
+   "marketing_opt_in": true,
+   "needs_human_clearance": false
+  }
+ },
+ {
+  "id": "66666666-6666-4666-8666-666666666602",
+  "tenant_id": "11111111-1111-4111-8111-111111111111",
+  "contact_id": "55555555-5555-4555-8555-555555555502",
+  "status": "needs_human_clearance",
+  "source": "whatsapp",
+  "service_interest": "Pico Laser Pigmentation",
+  "qualification_tier": "warm",
+  "assignee_id": "22222222-2222-4222-8222-222222222202",
+  "assignee_name": "Evelyn Chong",
+  "bot_paused": true,
+  "loss_reason": null,
+  "first_inbound_at": "2026-12-18T02:20:00Z",
+  "first_reply_at": "2026-12-18T02:20:05Z",
+  "system_first_response_sec": 5,
+  "human_first_response_sec": 210,
+  "next_followup_at": null,
+  "contact": {
+   "id": "55555555-5555-4555-8555-555555555502",
+   "full_name": "Aina Rahman",
+   "whatsapp_e164": "+60197654321",
+   "preferred_language": "EN",
+   "lifecycle_stage": "new_lead",
+   "marketing_opt_in": false,
+   "needs_human_clearance": true
+  }
+ }
+]

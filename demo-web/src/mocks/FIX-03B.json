@@ -1,0 +1,40 @@
+{
+ "rpc_update_visit_status": {
+  "request": {
+   "p_visit_id": "88888888-8888-4888-8888-888888888801",
+   "p_new_status": "prep_numbing"
+  },
+  "response": {
+   "visit_id": "88888888-8888-4888-8888-888888888801",
+   "visit_status": "prep_numbing",
+   "prep_started_at": "2026-12-18T10:00:00+08:00"
+  }
+ },
+ "rpc_complete_checkout_sarah_deposit_offset": {
+  "request": {
+   "p_visit_id": "88888888-8888-4888-8888-888888888801",
+   "p_idempotency_key": "chkout_vis_88888888-8888-4888-8888-888888888801",
+   "p_settlement_mode": "ala_carte_with_deposit",
+   "p_package_account_id": null,
+   "p_units_to_redeem": 0,
+   "p_retail_items_json": [],
+   "p_cash_payment_method": "duitnow_qr"
+  },
+  "response": {
+   "visit_id": "88888888-8888-4888-8888-888888888801",
+   "visit_status": "completed",
+   "receipt_number": "OPR-2026-0141",
+   "receipt_disclaimer": "Operational Service & Balance Summary — Not an LHDN MyInvois Tax Invoice",
+   "financial_summary": {
+    "gross_bill_myr": 600.0,
+    "deposit_applied_myr": 100.0,
+    "cash_collected_myr": 500.0,
+    "redeemed_value_myr": 0.0
+   },
+   "outbox_events": [
+    "receipt.wa_send",
+    "visit.completed"
+   ]
+  }
+ }
+}

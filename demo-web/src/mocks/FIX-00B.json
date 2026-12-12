@@ -1,0 +1,39 @@
+{
+ "deterministic_qualification_steps": [
+  {
+   "step": 1,
+   "bot_prompt": "Welcome to Lumière Aesthetic Clinic KL! Please select your main skin goal:",
+   "interactive_type": "list",
+   "options": [
+    "Pigmentation / Dark Spots",
+    "Acne Scars",
+    "General Skin Brightening"
+   ],
+   "selected_by_sarah": "Pigmentation / Dark Spots"
+  },
+  {
+   "step": 2,
+   "bot_prompt": "Here is our doctor-approved indicative guide for Pico Laser Pigmentation: Single Session RM600 | 5-Session Package RM3,000 (RM600/session). Final treatment plan is confirmed after LCP Doctor assessment. Preferred time?",
+   "interactive_type": "button",
+   "price_range_card_approved": true,
+   "options": [
+    "Weekday Morning",
+    "Weekday Afternoon",
+    "Weekend Slot"
+   ],
+   "selected_by_sarah": "Weekday Morning"
+  },
+  {
+   "step": 3,
+   "bot_prompt": "Have you done laser treatment in the last 4 weeks or have any medical/pregnancy precautions?",
+   "interactive_type": "button",
+   "options": [
+    "No Precautions — Ready to Book",
+    "Yes — Speak to Consultant"
+   ],
+   "selected_by_sarah": "No Precautions — Ready to Book",
+   "result_status": "qualified",
+   "qualification_tier": "hot"
+  }
+ ]
+}

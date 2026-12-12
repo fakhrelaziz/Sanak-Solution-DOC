@@ -1,0 +1,34 @@
+{
+ "rpc_update_appointment_status": {
+  "request_cancel": {
+   "p_appointment_id": "77777777-7777-4777-8777-777777777799",
+   "p_action": "cancel",
+   "p_new_prep_start_at": null,
+   "p_reason": "Client requested next week"
+  },
+  "response_cancel": {
+   "appointment_id": "77777777-7777-4777-8777-777777777799",
+   "status": "cancelled",
+   "resource_locks_released": 4
+  }
+ },
+ "rpc_check_in": {
+  "request_from_ui02": {
+   "p_appointment_id": "77777777-7777-4777-8777-777777777701",
+   "p_idempotency_key": "chk_apt_77777777-7777-4777-8777-777777777701",
+   "p_walkin_contact_id": null,
+   "p_walkin_service_id": null
+  },
+  "response": {
+   "appointment_id": "77777777-7777-4777-8777-777777777701",
+   "appointment_status": "checked_in",
+   "checked_in_at": "2026-12-18T09:56:00+08:00",
+   "service_visit_id": "88888888-8888-4888-8888-888888888801",
+   "visit_status": "waiting",
+   "outbox_event": {
+    "event": "appointment.checked_in",
+    "idempotency_key": "chk_apt_77777777-7777-4777-8777-777777777701"
+   }
+  }
+ }
+}
